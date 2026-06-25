@@ -5,6 +5,7 @@ import { useProducts } from '../context/ProductContext';
 import SkeletonCard from '../components/common/SkeletonCard';
 import ThemeToggle from '../components/common/ThemeToggle';
 import ProductDetailsModal from '../components/products/ProductDetailsModal';
+import Footer from '../components/common/Footer';  // <-- ADD THIS
 
 const PublicShowcase = () => {
   const { products, loading, fetchProducts } = useProducts();
@@ -29,13 +30,9 @@ const PublicShowcase = () => {
     }
   }, [products]);
 
-  const handleView = (product) => {
-    setViewingProduct(product);
-  };
-
   return (
-    <div className="min-h-screen bg-brand-silver dark:bg-brand-darkBg transition-colors">
-      {/* Hero – Brown & Gold Gradient */}
+    <div className="min-h-screen bg-brand-silver dark:bg-brand-darkBg transition-colors flex flex-col">
+      {/* Hero */}
       <section className="relative hero-gradient text-white py-20 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200')] opacity-10 bg-cover bg-center"></div>
         <div className="max-w-6xl mx-auto text-center relative z-10">
@@ -55,8 +52,8 @@ const PublicShowcase = () => {
         </div>
       </section>
 
-      {/* Filters – Glass with brand styling */}
-      <div className="max-w-6xl mx-auto px-4 py-8">
+      {/* Filters */}
+      <div className="max-w-6xl mx-auto px-4 py-8 flex-1">
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between glass p-4 rounded-xl shadow-sm">
           <div className="relative w-full md:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-brown dark:text-brand-gold" size={18} />
@@ -91,7 +88,7 @@ const PublicShowcase = () => {
           </div>
         </div>
 
-        {/* Product Grid */}
+        {/* Grid */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {[...Array(6)].map((_, i) => <SkeletonCard key={i} />)}
@@ -127,7 +124,7 @@ const PublicShowcase = () => {
                     </span>
                   </div>
                   <button
-                    onClick={() => handleView(product)}
+                    onClick={() => setViewingProduct(product)}
                     className="w-full mt-4 flex items-center justify-center gap-2 py-2 btn-primary"
                   >
                     <Eye size={16} /> View Details
@@ -145,6 +142,9 @@ const PublicShowcase = () => {
           </div>
         )}
       </div>
+
+      {/* Footer */}
+      <Footer />  {/* <-- ADD THIS */}
 
       {/* Product Details Modal */}
       <ProductDetailsModal
